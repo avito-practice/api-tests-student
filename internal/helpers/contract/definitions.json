@@ -1,0 +1,141 @@
+{
+  "models.RecentlyViewedListResponse": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/models.AdvertisementResponse"
+        }
+      }
+    }
+  },
+  "models.AdvertisementResponse": {
+    "type": "object",
+    "properties": {
+      "created_at": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "photos": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/models.PhotoResponse"
+        }
+      },
+      "price": {
+        "type": "number"
+      },
+      "quantity": {
+        "type": "integer"
+      },
+      "title": {
+        "type": "string"
+      },
+      "updated_at": {
+        "type": "string"
+      },
+      "user": {
+        "$ref": "#/definitions/models.UserResponse"
+      },
+      "user_id": {
+        "type": "string"
+      }
+    }
+  },
+  "models.PhotoResponse": {
+    "type": "object",
+    "properties": {
+      "created_at": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "sort_order": {
+        "type": "integer"
+      },
+      "url": {
+        "type": "string"
+      }
+    }
+  },
+  "models.UserResponse": {
+    "type": "object",
+    "properties": {
+      "birth_date": {
+        "type": "string"
+      },
+      "created_at": {
+        "type": "string"
+      },
+      "email": {
+        "type": "string"
+      },
+      "first_name": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "last_name": {
+        "type": "string"
+      },
+      "updated_at": {
+        "type": "string"
+      }
+    }
+  },
+  "models.AdvertisementCreateResponse": {
+    "type": "object",
+    "properties": {
+      "created_at": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "photos": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/models.PhotoResponse"
+        }
+      },
+      "price": {
+        "type": "number"
+      },
+      "quantity": {
+        "type": "integer"
+      },
+      "title": {
+        "type": "string"
+      },
+      "updated_at": {
+        "type": "string"
+      },
+      "user_id": {
+        "type": "string"
+      }
+    }
+  },
+  "models.ErrorResponse": {
+    "type": "object",
+    "properties": {
+      "details": {},
+      "error": {
+        "type": "string"
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}
