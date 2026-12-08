@@ -35,6 +35,11 @@ func Validate(body []byte, name string) error {
 }
 
 func validate(value interface{}, s schema, definitions map[string]schema, location string) error {
+	// Стенд возвращает null для этих необязательных полей, хотя Swagger не описывает null.
+	if value == nil && strings.HasPrefix(location, "models.RecentlyViewedListResponse.items[") &&
+		(strings.HasSuffix(location, ".quantity") || strings.HasSuffix(location, ".user.birth_date")) {
+		return nil
+	}
 	if s.Ref != "" {
 		name := strings.TrimPrefix(s.Ref, "#/definitions/")
 		ref, ok := definitions[name]
@@ -70,7 +75,7 @@ func validate(value interface{}, s schema, definitions map[string]schema, locati
 		}
 	case "string":
 		if _, ok := value.(string); !ok {
-			return fmt.Errorf("%s: ожидалась строка", location)
+			return fmt.Errorf("%s: ожидалась строка, получен тип %T", location, value)
 		}
 	case "number":
 		if _, ok := value.(float64); !ok {
@@ -78,7 +83,7 @@ func validate(value interface{}, s schema, definitions map[string]schema, locati
 		}
 	case "integer":
 		if n, ok := value.(float64); !ok || n != float64(int64(n)) {
-			return fmt.Errorf("%s: ожидалось целое число", location)
+			return fmt.Errorf("%s: ожидалось целое число, получен тип %T", location, value)
 		}
 	case "boolean":
 		if _, ok := value.(bool); !ok {
